@@ -9,9 +9,7 @@
     "cover": "assets/covers/the-dark-angel.webp",
     "language": "Malayalam",
     "format": "PDF",
-    "downloadUrl": "",
-    "downloadFile": "",
-    "featured": true
+    "featured": false
   },
   {
     "slug": "thanal-marachottil",
@@ -20,11 +18,8 @@
     "category": "Drama",
     "status": "Coming Soon",
     "synopsis": "Book description will be added soon.",
-    "cover": "",
     "language": "Malayalam",
     "format": "PDF",
-    "downloadUrl": "",
-    "downloadFile": "",
     "featured": false
   },
   {
@@ -34,11 +29,8 @@
     "category": "Romantic",
     "status": "Coming Soon",
     "synopsis": "Book description will be added soon.",
-    "cover": "",
     "language": "Malayalam",
     "format": "PDF",
-    "downloadUrl": "",
-    "downloadFile": "",
     "featured": false
   },
   {
@@ -51,8 +43,6 @@
     "cover": "assets/covers/manassil-virinja-mandharam.webp",
     "language": "Malayalam",
     "format": "PDF",
-    "downloadUrl": "",
-    "downloadFile": "",
     "featured": false
   },
   {
@@ -62,11 +52,8 @@
     "category": "Nostalgic",
     "status": "Coming Soon",
     "synopsis": "Book description will be added soon.",
-    "cover": "",
     "language": "Malayalam",
     "format": "PDF",
-    "downloadUrl": "",
-    "downloadFile": "",
     "featured": false
   },
   {
@@ -79,8 +66,6 @@
     "cover": "assets/covers/lakshmanapuram-chapter-2.webp",
     "language": "Malayalam",
     "format": "PDF",
-    "downloadUrl": "",
-    "downloadFile": "",
     "featured": false
   }
 ]
