@@ -67,5 +67,11 @@
     "language": "Malayalam",
     "format": "PDF",
     "featured": false
+  },
+  {
+    "slug": "bellotu-mana",
+    "title": "Vellottu Mana",
+    "author": "AR Krishna",
+    "featured": false
   }
 ]
