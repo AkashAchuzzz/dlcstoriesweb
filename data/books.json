@@ -43,7 +43,7 @@
     "cover": "assets/covers/manassil-virinja-mandharam.webp",
     "language": "Malayalam",
     "format": "PDF",
-    "featured": false
+    "featured": true
   },
   {
     "slug": "ormakalil-ennum-nee",
