@@ -1,17 +1,29 @@
+const library=document.getElementById('library');
 const filters=[...document.querySelectorAll('.filter')];
-const cards=[...document.querySelectorAll('.story-card')];
-filters.forEach(button=>button.addEventListener('click',()=>{
-  filters.forEach(x=>x.classList.remove('active'));
-  button.classList.add('active');
-  const selected=button.dataset.filter;
-  cards.forEach(card=>card.hidden=selected!=='All'&&card.dataset.category!==selected);
-}));
-const panel=document.getElementById('searchPanel'),input=document.getElementById('searchInput');
-document.getElementById('searchToggle').addEventListener('click',()=>{panel.classList.add('open');input.focus()});
-document.getElementById('searchClose').addEventListener('click',()=>panel.classList.remove('open'));
-input.addEventListener('input',()=>{
-  const q=input.value.trim().toLowerCase();
-  filters.forEach(x=>x.classList.toggle('active',x.dataset.filter==='All'));
-  cards.forEach(card=>card.hidden=!card.dataset.search.includes(q));
-});
+const panel=document.getElementById('searchPanel');
+const input=document.getElementById('searchInput');
+let books=[];
+const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function assetPath(path){if(!path)return '';const clean=String(path).replace(/^\/+/, '');return './'+clean;}
+function posterMarkup(book,index){
+ const cover=assetPath(book.cover);
+ const classes=['poster-one','poster-two','poster-three','poster-four','poster-five','poster-six'];
+ const poster=cover?`<a class="poster real-cover" href="#book-${encodeURIComponent(book.slug)}" data-book="${escapeHTML(book.slug)}" aria-label="${escapeHTML(book.title)} by ${escapeHTML(book.author)}"><img src="${escapeHTML(cover)}" alt="${escapeHTML(book.title)} book cover" loading="lazy"></a>`:
+ `<a class="poster ${classes[index%classes.length]}" href="#book-${encodeURIComponent(book.slug)}" data-book="${escapeHTML(book.slug)}" aria-label="${escapeHTML(book.title)} by ${escapeHTML(book.author)}"><span class="poster-tag">DLC STORIES</span><span class="poster-title">${escapeHTML(book.title)}</span><span class="poster-author">${escapeHTML(book.author)}</span><span class="poster-number">${String(index+1).padStart(2,'0')} / DLC</span></a>`;
+ return `<article class="story-card" data-category="${escapeHTML(book.status||'Coming Soon')}" data-search="${escapeHTML([book.title,book.author,book.category,book.synopsis].join(' ').toLowerCase())}">${poster}<div class="card-meta"><div><h3>${escapeHTML(book.title)}</h3><p>${escapeHTML(book.author)}</p></div><span class="genre">${escapeHTML(book.status||'Coming Soon')}</span></div></article>`;
+}
+function renderBooks(){
+ library.innerHTML=books.length?books.map(posterMarkup).join(''):'<p class="library-note">No books have been added yet.</p>';
+ library.querySelectorAll('[data-book]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showBook(link.dataset.book)}));
+ applyFilters();
+}
+function applyFilters(){const selected=document.querySelector('.filter.active')?.dataset.filter||'All';const q=(input?.value||'').trim().toLowerCase();library.querySelectorAll('.story-card').forEach(card=>{const matchesFilter=selected==='All'||card.dataset.category===selected;const matchesSearch=!q||card.dataset.search.includes(q);card.hidden=!(matchesFilter&&matchesSearch);});}
+function showBook(slug){const book=books.find(item=>item.slug===slug);if(!book)return;document.getElementById('dialogTitle').textContent=book.title;document.getElementById('dialogAuthor').textContent='By '+book.author;document.getElementById('dialogDescription').textContent=book.synopsis||'More details about this book will be added soon.';document.getElementById('dialogExtra').textContent=[book.category,book.language,book.format].filter(Boolean).join(' · ');const cover=document.getElementById('dialogCover');cover.innerHTML=book.cover?`<img src="${escapeHTML(assetPath(book.cover))}" alt="${escapeHTML(book.title)} cover">`:`<div class="dialog-placeholder">DLC<br>STORIES</div>`;const actions=document.getElementById('dialogActions');const file=assetPath(book.downloadFile);const url=book.downloadUrl||file;actions.innerHTML=url?`<a class="primary" href="${escapeHTML(url)}" ${file?'download':''} target="_blank" rel="noopener">Download ${escapeHTML(book.format||'Book')} ↗</a>`:`<span class="dialog-status">${escapeHTML(book.status==='Available'?'Download link will be added shortly':'Download coming soon')}</span>`;document.getElementById('bookDialog').showModal();}
+filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(x=>x.classList.remove('active'));button.classList.add('active');applyFilters();}));
+document.getElementById('searchToggle').addEventListener('click',()=>{panel.classList.add('open');input.focus();});
+document.getElementById('searchClose').addEventListener('click',()=>{panel.classList.remove('open');input.value='';applyFilters();});
+input.addEventListener('input',applyFilters);
 document.getElementById('menuToggle').addEventListener('click',()=>document.querySelector('.topbar nav').classList.toggle('show'));
+document.getElementById('dialogClose').addEventListener('click',()=>document.getElementById('bookDialog').close());
+document.getElementById('bookDialog').addEventListener('click',event=>{if(event.target===event.currentTarget)event.currentTarget.close();});
+fetch('./data/books.json').then(response=>{if(!response.ok)throw new Error('Could not load data/books.json');return response.json();}).then(data=>{books=Array.isArray(data)?data:[];renderBooks();}).catch(error=>{console.error(error);library.innerHTML='<p class="library-note">The library could not be loaded. Please check data/books.json.</p>';});
