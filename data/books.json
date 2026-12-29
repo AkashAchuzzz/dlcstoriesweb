@@ -1,8 +1,85 @@
 [
-  {"slug":"the-dark-angel","title":"The Dark Angel","author":"Jaina Jacob","category":"Horror","status":"Coming Soon","synopsis":"Book description will be added soon.","cover":"assets/covers/the-dark-angel.webp","language":"Malayalam","format":"PDF","downloadUrl":"","downloadFile":"","featured":true},
-  {"slug":"thanal-marachottil","title":"Thanal Marachottil","author":"Akash Krishna","category":"Drama","status":"Coming Soon","synopsis":"Book description will be added soon.","cover":"","language":"Malayalam","format":"PDF","downloadUrl":"","downloadFile":"","featured":false},
-  {"slug":"peytha-mazhayum-niranja-kannum","title":"Peytha Mazhayum Niranja Kannum","author":"Akash Krishna","category":"Romantic","status":"Coming Soon","synopsis":"Book description will be added soon.","cover":"","language":"Malayalam","format":"PDF","downloadUrl":"","downloadFile":"","featured":false},
-  {"slug":"manassil-virinja-mandharam","title":"Manassil Virinja Mandharam","author":"Akash Krishna","category":"Romantic","status":"Coming Soon","synopsis":"DLC Stories original — second edition.","cover":"assets/covers/manassil-virinja-mandharam.webp","language":"Malayalam","format":"PDF","downloadUrl":"","downloadFile":"","featured":true},
-  {"slug":"ormakalil-ennum-nee","title":"Ormakalil Ennum Nee","author":"Nivedhya","category":"Nostalgic","status":"Coming Soon","synopsis":"Book description will be added soon.","cover":"","language":"Malayalam","format":"PDF","downloadUrl":"","downloadFile":"","featured":false},
-  {"slug":"lakshmanapuram-chapter-2","title":"Lakshmanapuram | Chapter 2","author":"A.R. Krishna","category":"Drama","status":"Coming Soon","synopsis":"The second chapter of Lakshmanapuram.","cover":"assets/covers/lakshmanapuram-chapter-2.webp","language":"Malayalam","format":"PDF","downloadUrl":"","downloadFile":"","featured":true}
+  {
+    "slug": "the-dark-angel",
+    "title": "The Dark Angel",
+    "author": "Jaina Jacob",
+    "category": "Horror",
+    "status": "Coming Soon",
+    "synopsis": "Book description will be added soon.",
+    "cover": "assets/covers/the-dark-angel.webp",
+    "language": "Malayalam",
+    "format": "PDF",
+    "featured": true
+  },
+  {
+    "slug": "thanal-marachottil",
+    "title": "Thanal Marachottil",
+    "author": "Akash Krishna",
+    "category": "Drama",
+    "status": "Coming Soon",
+    "synopsis": "Book description will be added soon.",
+    "language": "Malayalam",
+    "format": "PDF",
+    "featured": false
+  },
+  {
+    "slug": "peytha-mazhayum-niranja-kannum",
+    "title": "Peytha Mazhayum Niranja Kannum",
+    "author": "Akash Krishna",
+    "category": "Romantic",
+    "status": "Coming Soon",
+    "synopsis": "Book description will be added soon.",
+    "language": "Malayalam",
+    "format": "PDF",
+    "featured": false
+  },
+  {
+    "slug": "manassil-virinja-mandharam",
+    "title": "Manassil Virinja Mandharam",
+    "author": "Akash Krishna",
+    "category": "Romantic",
+    "status": "Coming Soon",
+    "synopsis": "DLC Stories original — second edition.",
+    "cover": "assets/covers/manassil-virinja-mandharam.webp",
+    "language": "Malayalam",
+    "format": "PDF",
+    "featured": true
+  },
+  {
+    "slug": "ormakalil-ennum-nee",
+    "title": "Ormakalil Ennum Nee",
+    "author": "Nivedhya",
+    "category": "Nostalgic",
+    "status": "Coming Soon",
+    "synopsis": "Book description will be added soon.",
+    "language": "Malayalam",
+    "format": "PDF",
+    "featured": false
+  },
+  {
+    "slug": "lakshmanapuram-chapter-2",
+    "title": "Lakshmanapuram | Chapter 2",
+    "author": "A.R. Krishna",
+    "category": "Drama",
+    "status": "Coming Soon",
+    "synopsis": "The second chapter of Lakshmanapuram.",
+    "cover": "assets/covers/lakshmanapuram-chapter-2.webp",
+    "language": "Malayalam",
+    "format": "PDF",
+    "featured": true
+  },
+  {
+    "slug": "vellottu-mana",
+    "title": "Vellottu Mana",
+    "author": "Akash Krishna",
+    "category": "Horror",
+    "status": "Available",
+    "synopsis": "ഒരുപക്ഷേ ഈ കഥവായിക്കുന്നവരിൽ ആർക്കെങ്കിലും പ്രണയിക്കുന്നത് തെറ്റാണ് എന്ന തോന്നലുണ്ടെങ്കിൽ, അവരോടൊരിക്കലും ഞാനീ കഥ വായിക്കാൻ പറയുകയില്ല. കാരണം നിങ്ങൾക്കൊരിക്കലും ഈ കഥ മനസ്സിലാവുകയില്ല. മറിച്ച് നിങ്ങളൊരാളേ അത്രയധികം സ്നേഹിക്കുന്നുണ്ടെങ്കിൽ, ആ സ്നേഹം സത്യമാണെങ്കിൽ, ഈ കഥ നിങ്ങൾക്കായി ഞാൻ സമർപ്പിക്കുന്നു. ഒരുപക്ഷേ അത് നിങ്ങളുടെ കഥയാകാം. നിങ്ങളിൽ ഓരോരുത്തരുടെയും മനസ്സിൽ മിന്നിമറയുന്ന സ്വപ്നങ്ങളെയും, പറയാൻ മടിച്ച പ്രണയങ്ങളെയും, ഹൃദയം തകർത്ത ചെറിയ വേദനകളെയും ഈ താളുകളിൽ നിങ്ങൾക്കു കണ്ടെത്താൻ കഴിയും തീർച്ചയായും ഇതിലെ കഥാപാത്രങ്ങൾ നിങ്ങളോടു സംസാരിക്കും. അവരിലൂടെ സഞ്ചരിക്കുമ്പോൾ, ഒരുപക്ഷേ നിങ്ങൾക്ക് പുതിയ ചില കാഴ്ചപ്പാടുകൾ ലഭിച്ചേക്കാം.  \n\nഓർക്കുക പ്രണയം എപ്പോഴും വിജയിക്കണമെന്നില്ല. അതിനിയിപ്പോൾ നമ്മൾ കൊടുത്ത ആത്മാർത്ഥതയുടെ വില അത്ര വലുതാണെങ്കിൽ പോലും. ഈ കഥ വായിക്കുമ്പോൾ, നായകനായ സഞ്ജുവിൻ്റെ വേദന നിങ്ങളുടെ മനസ്സിനെ സ്പർശിക്കുമെന്നത് എനിക്കുറപ്പുണ്ട്.",
+    "cover": "assets/covers/chatgpt-image-sep-4-2026-12-49-55-am.png",
+    "language": "Malayalam",
+    "format": "PDF",
+    "downloadUrl": "https://dlcstoriesweb.blogspot.com/2025/11/thanal-marachottil-akash-krishna_15.html",
+    "downloadFile": "assets/books/respiratory-organs-assignment-note.pdf",
+    "featured": false
+  }
 ]
