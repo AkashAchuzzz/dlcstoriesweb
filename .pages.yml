@@ -65,5 +65,5 @@ content:
           media: books
           extensions: [pdf]
       - name: featured
-        label: Feature on homepage
+        label: Feature on homepage (select ONE book only)
         type: boolean

@@ -31,3 +31,7 @@ In Pages CMS → Books, add a new list item. Fill in a unique URL slug (lowercas
 - Pages CMS is a Git-based editor, not a private admin panel with a separate site password. Sign in using your authorized GitHub account. Do not share GitHub access tokens or passwords.
 - The site uses relative asset paths so it works under the GitHub Pages project URL `/dlcstoriesweb/`.
 - If the CMS changes the uploaded media paths, the site normalizes leading slashes to relative paths for GitHub Pages project hosting.
+
+
+## Homepage featured book
+In Pages CMS, edit the Books collection and enable **Feature on homepage (select ONE book only)** for the one book you want in the large homepage spotlight. Disable it on the previously featured book first. If more than one book is selected, the website displays the first featured book in `data/books.json`. If none is selected, the spotlight is hidden. The regular book grid remains unchanged.

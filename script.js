@@ -12,7 +12,29 @@ function posterMarkup(book,index){
  `<a class="poster ${classes[index%classes.length]}" href="#book-${encodeURIComponent(book.slug)}" data-book="${escapeHTML(book.slug)}" aria-label="${escapeHTML(book.title)} by ${escapeHTML(book.author)}"><span class="poster-tag">DLC STORIES</span><span class="poster-title">${escapeHTML(book.title)}</span><span class="poster-author">${escapeHTML(book.author)}</span><span class="poster-number">${String(index+1).padStart(2,'0')} / DLC</span></a>`;
  return `<article class="story-card" data-category="${escapeHTML(book.status||'Coming Soon')}" data-search="${escapeHTML([book.title,book.author,book.category,book.synopsis].join(' ').toLowerCase())}">${poster}<div class="card-meta"><div><h3>${escapeHTML(book.title)}</h3><p>${escapeHTML(book.author)}</p></div><span class="genre">${escapeHTML(book.status||'Coming Soon')}</span></div></article>`;
 }
+function renderFeatured(){
+ const section=document.getElementById('featuredSpotlight');
+ if(!section)return;
+ // Use the first featured item so the homepage always has one clear spotlight.
+ const book=books.find(item=>item.featured===true);
+ if(!book){section.hidden=true;return;}
+ section.hidden=false;
+ const cover=document.getElementById('featuredCover');
+ cover.innerHTML=book.cover
+  ? `<img src="${escapeHTML(assetPath(book.cover))}" alt="${escapeHTML(book.title)} book cover">`
+  : `<div class="featured-placeholder"><span>DLC STORIES</span><strong>${escapeHTML(book.title)}</strong><small>${escapeHTML(book.author)}</small></div>`;
+ document.getElementById('featuredCategory').textContent=[book.category,book.language].filter(Boolean).join(' · ');
+ document.getElementById('featuredTitle').textContent=book.title;
+ document.getElementById('featuredAuthor').textContent='By '+book.author;
+ document.getElementById('featuredDescription').textContent=book.synopsis||'Discover this story from the DLC Stories library.';
+ const file=assetPath(book.downloadFile);
+ const url=book.downloadUrl||file;
+ document.getElementById('featuredActions').innerHTML=`<button class="primary" type="button" id="featuredExplore">Explore this book <span>↗</span></button>`+
+  (url?`<a class="featured-download" href="${escapeHTML(url)}" ${file?'download':''} target="_blank" rel="noopener">Download ${escapeHTML(book.format||'Book')} ↓</a>`:'');
+ document.getElementById('featuredExplore').addEventListener('click',()=>showBook(book.slug));
+}
 function renderBooks(){
+ renderFeatured();
  library.innerHTML=books.length?books.map(posterMarkup).join(''):'<p class="library-note">No books have been added yet.</p>';
  library.querySelectorAll('[data-book]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();showBook(link.dataset.book)}));
  applyFilters();
