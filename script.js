@@ -24,6 +24,8 @@ document.getElementById('searchToggle').addEventListener('click',()=>{panel.clas
 document.getElementById('searchClose').addEventListener('click',()=>{panel.classList.remove('open');input.value='';applyFilters();});
 input.addEventListener('input',applyFilters);
 document.getElementById('menuToggle').addEventListener('click',()=>document.querySelector('.topbar nav').classList.toggle('show'));
-document.getElementById('dialogClose').addEventListener('click',()=>document.getElementById('bookDialog').close());
-document.getElementById('bookDialog').addEventListener('click',event=>{if(event.target===event.currentTarget)event.currentTarget.close();});
+const dialogClose=document.getElementById('dialogClose');
+if(dialogClose) dialogClose.addEventListener('click',()=>document.getElementById('bookDialog')?.close());
+const bookDialog=document.getElementById('bookDialog');
+if(bookDialog) bookDialog.addEventListener('click',event=>{if(event.target===event.currentTarget)event.currentTarget.close();});
 fetch('./data/books.json').then(response=>{if(!response.ok)throw new Error('Could not load data/books.json');return response.json();}).then(data=>{books=Array.isArray(data)?data:[];renderBooks();}).catch(error=>{console.error(error);library.innerHTML='<p class="library-note">The library could not be loaded. Please check data/books.json.</p>';});

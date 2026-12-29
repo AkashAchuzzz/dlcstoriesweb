@@ -8,3 +8,95 @@
 
 .book-dialog{width:min(680px,calc(100% - 28px));padding:34px;background:#1c1b18;color:#f5f1e9;border:1px solid #4a4032;box-shadow:0 25px 90px #000b}.book-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}.dialog-close{position:absolute;right:14px;top:7px;border:0;background:none;color:inherit;font-size:30px;cursor:pointer}.dialog-layout{display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:center}.dialog-cover{aspect-ratio:2/3;background:#29231d;overflow:hidden}.dialog-cover img{width:100%;height:100%;object-fit:cover}.dialog-placeholder{height:100%;display:grid;place-content:center;text-align:center;color:#d5b47e;font:700 22px Georgia}.dialog-copy h2{font:700 30px/1.15 'Playfair Display',Georgia,serif;margin:0 0 8px}.dialog-author{font-size:12px;color:#c7a36a}.dialog-copy>p:not(.eyebrow,.dialog-author){font-size:12px;line-height:1.7;color:#aaa69d}.dialog-status{display:inline-block;margin-top:20px;color:#d5b47e;font-size:11px}@media(max-width:600px){.dialog-layout{grid-template-columns:105px 1fr;gap:16px}.book-dialog{padding:28px 18px}.dialog-copy h2{font-size:22px}}
 .dialog-extra{font-size:10px!important;color:#c9bca8!important;letter-spacing:.4px}.dialog-actions{margin-top:18px}.dialog-actions .primary{display:inline-block}.dialog-actions .dialog-status{margin-top:0}.dialog-cover{min-height:220px}
+
+
+/* DLC Stories — responsive book details dialog fix */
+.book-dialog {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  max-height: min(88dvh, 820px);
+  overflow: auto;
+  border-radius: 4px;
+  z-index: 20;
+}
+.book-dialog[open] { display: block; }
+.dialog-layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(22px, 4vw, 38px);
+  align-items: start;
+}
+.dialog-cover {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 2 / 3;
+  align-self: start;
+  position: sticky;
+  top: 0;
+}
+.dialog-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dialog-copy { min-width: 0; padding: 12px 12px 4px 0; }
+.dialog-copy > p:not(.eyebrow,.dialog-author,.dialog-extra) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #c9c4bb;
+}
+.dialog-copy .eyebrow { margin: 0 0 14px; }
+.dialog-copy h2 { overflow-wrap: anywhere; }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.dialog-actions .primary { text-align: center; }
+.dialog-close {
+  position: sticky;
+  float: right;
+  top: 0;
+  z-index: 2;
+  margin: -18px -8px 0 0;
+  width: 38px;
+  height: 38px;
+  line-height: 1;
+  border-radius: 50%;
+  background: #302b25;
+}
+@media (max-width: 600px) {
+  .book-dialog {
+    width: calc(100% - 24px);
+    max-width: 480px;
+    max-height: calc(100dvh - 28px);
+    padding: 24px 18px 22px;
+    border-radius: 3px;
+  }
+  .dialog-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+  .dialog-cover {
+    position: relative;
+    top: auto;
+    width: min(58%, 210px);
+    min-height: 0;
+    aspect-ratio: 2 / 3;
+    margin: 2px auto 0;
+  }
+  .dialog-copy { padding: 0; }
+  .dialog-copy .eyebrow { text-align: center; margin: 0 0 10px; }
+  .dialog-copy h2 { font-size: clamp(24px, 7vw, 31px); text-align: center; }
+  .dialog-author { text-align: center; font-size: 14px; }
+  .dialog-copy > p:not(.eyebrow,.dialog-author,.dialog-extra) {
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 18px 0;
+  }
+  .dialog-extra { font-size: 11px !important; line-height: 1.6; }
+  .dialog-actions { display: block; }
+  .dialog-actions .primary { display: block; width: 100%; padding: 15px 18px; }
+  .dialog-close { margin: -12px -7px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster, .poster.real-cover img { transition: none !important; }
+}
